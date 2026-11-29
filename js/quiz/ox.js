@@ -5,7 +5,7 @@ function drawOx() { markNav(); const r = run, x = r.items[r.i]; window.scrollTo(
   $app.innerHTML = topBar('OX 선지 퀴즈', `${r.i + 1} / ${r.items.length}`) + `<div class="pad"><div class="prog"><i style="width:${(r.i + (answered ? 1 : 0)) / r.items.length * 100}%"></i></div>
     <div class="oxcard"><div class="s">${SUBJ[x.s]}</div>${esc(x.t)}</div>
     <div class="oxbtns"><button class="ox o ${answered && x.a ? 'hit' : ''}" ${answered ? 'disabled' : ''} onclick="oxAns(true)">O</button><button class="ox x ${answered && !x.a ? 'hit' : ''}" ${answered ? 'disabled' : ''} onclick="oxAns(false)">X</button></div>
-    ${answered ? `<div class="explain ${ok ? 'ok' : 'no'}" style="margin-top:14px"><div class="hd">${ok ? '정답이에요!' : '틀렸어요 · 정답 ' + (x.a ? 'O' : 'X')}</div>${esc(x.e)}</div>` : ''}</div>`;
+    ${answered ? `<div class="ex-head ${ok ? 'ok' : 'no'} ox-ex"><div class="ex-st"><i></i>${ok ? '정답이에요' : '아쉽게 틀렸어요'}</div><div class="ex-ans"><span class="ex-n">정답</span><span>${x.a ? 'O' : 'X'}</span></div><p>${esc(x.e)}</p></div>` : ''}</div>`;
   bottom(answered ? `<button class="btn" onclick="oxNext()">${r.i + 1 < r.items.length ? '다음' : '끝내기'}</button>` : ''); }
 function oxAns(v) { const r = run, x = r.items[r.i]; r.ans = v; const ok = v === x.a; record(x.s, ok); if (ok) { r.score++; if (r.retry) S.wrongOx = S.wrongOx.filter(i => i !== x.id); } else if (!S.wrongOx.includes(x.id)) S.wrongOx.push(x.id); save(); drawOx(); }
 function oxNext() { const r = run; if (r.i + 1 < r.items.length) { r.i++; r.ans = null; drawOx(); return; }

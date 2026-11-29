@@ -10,7 +10,7 @@ function wrongNote() {
     ${list.length ? `<button class="btn" style="width:100%;margin-bottom:14px" onclick="${retry}">${list.length}문제 다시 풀기</button>` : ''}
     ${list.length ? list.map(it => wnTab === 'ox'
       ? `<div class="witem" role="button" tabindex="0" onclick="this.classList.toggle('open')"><div class="m"><span style="color:var(--red)">${SUBJ[it.s]}</span><span style="color:var(--gray)">탭해서 해설</span></div><div class="q">${esc(it.t)}</div><div class="a"><b>정답 ${it.a ? 'O' : 'X'}</b> ${esc(it.e)}</div></div>`
-      : `<div class="witem" role="button" tabindex="0" onclick="this.classList.toggle('open')"><div class="m"><span style="color:${wnTab === 'star' ? '#E0A000' : 'var(--red)'}">${SUBJ[it.s]}</span><span style="color:var(--gray)">탭해서 해설</span></div><div class="q">${esc(it.q)}</div><div class="a xa">${explainHTML(Object.assign({id:it.id},it), null)}</div></div>`).join('')
+      : `<div class="witem" role="button" tabindex="0" onclick="this.classList.toggle('open')"><div class="m"><span style="color:${wnTab === 'star' ? '#E0A000' : 'var(--red)'}">${SUBJ[it.s]}</span><span style="color:var(--gray)">탭해서 해설</span></div><div class="q">${esc(it.q.split('\n')[0])}</div><div class="a xa">${cardEx(cardSplit(it), it, false)}${explainHTML(Object.assign({id:it.id},it), null)}</div></div>`).join('')
       : `<div class="empty"><div class="e">${wnTab === 'star' ? IC.star() : IC.note()}</div>${wnTab === 'star' ? '문제 풀 때 ☆를 누르면<br>헷갈리는 문제를 모아 둘 수 있어요' : '아직 틀린 문제가 없어요<br>문제를 풀면 여기에 모여요'}</div>`}
   </div>`; tabbar(); }
 

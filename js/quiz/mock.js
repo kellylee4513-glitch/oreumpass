@@ -30,7 +30,7 @@ function drawMock() { markNav(); const r = run, q = r.items[r.i], a = r.ans[q.id
   $app.innerHTML = topBar('실전 모의고사', '남은 시간 ' + fmt(r.limit - (Date.now() - r.start)), 'quitQuiz()') + `<div class="pad">
     <div class="prog"><i style="width:${n / r.items.length * 100}%"></i></div>
     <div class="qmeta"><span>${SUBJ[q.s]}</span><span style="background:var(--bg);color:var(--sub)">${r.i + 1} / ${r.items.length}</span>${starBtn(q.id)}</div>
-    <div class="qtext">${esc(q.q)}</div>
+    ${qBody(q)}
     ${q.o.map((o, k) => `<button class="opt ${a === k ? 'sel' : ''}" onclick="mockPick(${k})"><span class="num">${k + 1}</span><span>${esc(o)}</span></button>`).join('')}
     <div class="lbl" style="margin-top:20px">답안 표기 · ${n}/${r.items.length}</div>
     <div class="omr">${r.items.map((x, i) => `<button class="${r.ans[x.id] !== undefined ? 'ans' : ''} ${i === r.i ? 'cur' : ''}" onclick="run.i=${i};drawMock()">${i + 1}</button>`).join('')}</div>
